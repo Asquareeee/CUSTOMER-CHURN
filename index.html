@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Churn Predictor</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Customer Churn Analytics</h1>
+        <div class="card">
+            <h3>Predict Customer Status</h3>
+            <input type="number" id="age" placeholder="Age">
+            <input type="number" id="tenure" placeholder="Tenure (Months)">
+            <input type="number" id="monthly" placeholder="Monthly Charges ($)">
+            <input type="number" id="total" placeholder="Total Charges ($)">
+            <button onclick="makePrediction()">Predict Now</button>
+            <h2 id="result"></h2>
+        </div>
+    </div>
+
+    <script>
+         async function makePrediction() {
+             const resultElement = document.getElementById('result');
+             resultElement.innerText = "Processing...";
+
+         const data = {
+        age: document.getElementById('age').value,
+        tenure: document.getElementById('tenure').value,
+        monthly_charges: document.getElementById('monthly').value,
+        total_charges: document.getElementById('total').value
+    };
+
+        const response = await fetch('/predict', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+    });
+
+        const res = await response.json();
+    
+    if(res.prediction === "Churn") {
+        resultElement.innerHTML = `Result: <span class="churn-text">Likely to Leave ⚠️</span>`;
+    } else {
+        resultElement.innerHTML = `Result: <span class="loyal-text">Likely to Stay ✅</span>`;
+    }
+} 
+    </script>
+</body>
+</html>
